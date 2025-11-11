@@ -9,7 +9,7 @@
         android:id="@+id/textCurrent"
         android:layout_height="45dp"
         android:layout_width="match_parent"
-    />
+        />
     <EditText
         android:id="@+id/editCity"
         android:hint="Name"

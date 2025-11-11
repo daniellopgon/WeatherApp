@@ -1,24 +1,24 @@
-package main.kotlin.com.weatherApp.utils
+package com.weatherApp.utils
 
 import android.content.Context
 
-class PreferencesManager(context: Context,filename:String) {
-    val sharedPref = context.getSharedPreferences(filename,Context.MODE_PRIVATE)
+class PreferencesManager(context: Context) {
+    val sharedPref = context.getSharedPreferences("file",Context.MODE_PRIVATE)
     fun saveLocation(city: String, latitude: Float, longitude: Float) {
         with(sharedPref.edit()) {
             putString("city", city)
-            putFloat("latitude", latitude)
-            putFloat("longitude", longitude)
+            putFloat("latitude", latitude.toFloat())
+            putFloat("longitude", longitude.toFloat())
             apply()
         }
     }
-    fun getCityName(city:String): String? {
+    fun getCityName(): String? {
         return sharedPref.getString("city","Undefined")
     }
-    fun getLatitude(latitude:Float): Float? {
+    fun getLatitude(): Float? {
         return sharedPref.getFloat("latitude",0.0f)
     }
-    fun getLongitude(longitude:Float): Float? {
+    fun getLongitude(): Float? {
         return sharedPref.getFloat("longitude",0.0f)
     }
 }
